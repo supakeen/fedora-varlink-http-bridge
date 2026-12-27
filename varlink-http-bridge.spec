@@ -29,7 +29,10 @@ Remote HTTP bridge for varlink services.
 %{cargo_license} > LICENSE.dependencies
 
 %install
-install -Dpm 0755 target/rpm/varlink-http-bridge -t %{buildroot}%{_bindir}
+install -Dpm 0755 -t %{buildroot}%{_bindir} \
+    target/rpm/varlink-httpd \
+    target/rpm/varlinkctl-http \
+    target/rpm/varlink-relayd
 
 %check
 %cargo_test
@@ -40,7 +43,9 @@ install -Dpm 0755 target/rpm/varlink-http-bridge -t %{buildroot}%{_bindir}
 
 %doc README.md
 
-%{_bindir}/varlink-http-bridge
+%{_bindir}/varlink-httpd
+%{_bindir}/varlinkctl-http
+%{_bindir}/varlink-relayd
 
 
 %changelog
