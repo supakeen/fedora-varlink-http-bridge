@@ -1,0 +1,26 @@
+--- a/Cargo.toml	2026-11-27T10:25:39+00:00
++++ a/Cargo.toml	2026-12-27T16:37:18.053517+00:00
+@@ -61,9 +61,7 @@
+ futures-util = { version = "0.3", features = ["sink"] }
+ bytes = "1"
+ rustix = { version = "1.0", features = ["net", "process", "system"] }
+-# TODO: switch back to crates.io once tokio-vsock releases a version with
+-# From<OwnedFd> support (https://github.com/rust-vsock/tokio-vsock/pull/72)
+-tokio-vsock = { git = "https://github.com/rust-vsock/tokio-vsock.git", rev = "c6225086", features = ["axum08"] }
++tokio-vsock = { version = "0.7.3", features = ["axum08"] }
+ vsock = "0.5"
+ socket2 = "0.6"
+ # using openssl here to keep size small, rusttls adds ~1.8MB binary size
+--- a/crates/varlink-http-client/Cargo.toml	2026-11-27T10:25:39+00:00
++++ a/crates/varlink-http-client/Cargo.toml	2026-12-27T16:37:18.053584+00:00
+@@ -21,9 +21,7 @@
+ # and nativetls does not support mTLS
+ openssl = "0.10.81"
+ tokio-openssl = "0.6"
+-# TODO: switch back to crates.io once tokio-vsock releases a version with
+-# From<OwnedFd> support (https://github.com/rust-vsock/tokio-vsock/pull/72)
+-tokio-vsock = { git = "https://github.com/rust-vsock/tokio-vsock.git", rev = "c6225086" }
++tokio-vsock = "0.7.3"
+ ssh-key = { version = "0.6", optional = true }
+ ssh-key-import = { path = "../ssh-key-import", optional = true }
+ zeroize = { version = "1", optional = true }
