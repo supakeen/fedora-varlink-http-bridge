@@ -6,6 +6,7 @@ Summary:        Remote HTTP bridge for varlink services.
 License:        LGPL-2.1
 URL:            https://github.com/systemd/varlink-http-bridge
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+# Use rust-sshauth 0.1.2 with hardware key support backported from oxidecomputer/sshauth#8.
 # Backport https://github.com/systemd/varlink-http-bridge/commit/495a1897a9617c9e59a590786302dcf17e323e32
 # Require 0.7.3 for From<OwnedFd> since Fedora builds without Cargo.lock.
 Patch0:         %{name}-fix-metadata.diff

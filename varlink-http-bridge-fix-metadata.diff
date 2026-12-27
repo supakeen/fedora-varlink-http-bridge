@@ -1,6 +1,17 @@
 --- a/Cargo.toml	2026-11-27T10:25:39+00:00
 +++ a/Cargo.toml	2026-12-27T16:37:18.053517+00:00
-@@ -61,9 +61,7 @@
+@@ -8,9 +8,7 @@
+ members = [".", "crates/ssh-key-import", "crates/varlink-http-core", "crates/varlink-http-client"]
+
+ [workspace.dependencies]
+-# TODO: switch back to crates.io once SkEd25519 (hardware key) support
+-# is released (https://github.com/oxidecomputer/sshauth/pull/8)
+-sshauth = { git = "https://github.com/oxidecomputer/sshauth", branch = "main" }
++sshauth = "0.1.2"
+
+ [[bin]]
+ name = "varlink-httpd"
+@@ -61,9 +59,7 @@
  futures-util = { version = "0.3", features = ["sink"] }
  bytes = "1"
  rustix = { version = "1.0", features = ["net", "process", "system"] }
