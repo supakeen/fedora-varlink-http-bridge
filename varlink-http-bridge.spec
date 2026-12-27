@@ -12,6 +12,7 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Patch0:         %{name}-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  /usr/bin/ssh-keygen
 
 %description
 Remote HTTP bridge for varlink services.
